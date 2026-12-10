@@ -4,7 +4,7 @@
 
 ## 使用 Mac 预览版
 
-1. 解压 `docs/downloads/BiliNote-macOS-arm64.zip`，双击 `BiliNote.app`。预览包支持 Apple 芯片和 macOS 15 或更新版本。当前采用临时签名，下载后若被系统拦截，可在「系统设置 → 隐私与安全性」中批准打开。
+1. [下载 Mac ZIP](https://github.com/PrideWood/bilinote-download/releases/download/v0.1.0-mac-preview/BiliNote-macOS-arm64.zip)，解压后双击 `BiliNote.app`。预览包支持 Apple 芯片和 macOS 15 或更新版本。当前采用临时签名，下载后若被系统拦截，可在「系统设置 → 隐私与安全性」中批准打开。
 2. 在本机网页右上角的设置里配置模型服务及自己的 API Key。只需要字幕或转写时，可跳过模型服务 Key。首次转写前，在「语音转文字模型」中下载一个 Whisper 模型。若模型下载受网络影响，也可以将已有的 `ggml-*.bin` 模型放入 `~/Library/Application Support/BiliNote/models/`，再重新打开网页。
 3. 退出 Dock 中的 BiliNote 会关闭本机服务。本地文件与模型存放于 `~/Library/Application Support/BiliNote/`。设置页的 API Key 保存在当前浏览器的本机网页存储，云端总结会由本机后端把转录文本发送给所选模型服务。
 
@@ -22,4 +22,6 @@
 
 ## GitHub Pages
 
-`docs/` 是纯静态站点。可直接打开 `docs/index.html`，或在独立仓库的 GitHub Pages 设置中选择分支和 `/docs` 目录。发布下载包时，将 ZIP 上传到独立仓库的 GitHub Release，再把 `docs/index.html` 的下载链接改成该资产的 HTTPS 地址。ZIP 本身无需提交到 Git，Pages 也无需部署 API 或填写密钥。
+[公开展示站](https://pridewood.github.io/bilinote-download/) 从 `main` 分支的 `/docs` 发布。安装包与校验文件放在 [GitHub Release](https://github.com/PrideWood/bilinote-download/releases/tag/v0.1.0-mac-preview)。更新安装包时，先发布新版 Release，再更新 `docs/index.html` 和本页的下载链接。
+
+日后接入 `clip.dacnote.com` 时，在此仓库的 Pages 设置绑定该子域名，并在 DNS 添加 `clip` 的 `CNAME`，目标填 `pridewood.github.io`。等 Pages 通过 DNS 检查并签发证书后，再启用 HTTPS 强制跳转。

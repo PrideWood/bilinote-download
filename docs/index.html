@@ -7,42 +7,80 @@
   <meta name="theme-color" content="#0b161b">
   <link rel="icon" href="./assets/favicon.ico">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./guide.css">
+  <script src="./guide.js" defer></script>
   <title>BiliNote AI · Mac 下载</title>
 </head>
 <body>
   <header class="nav wrap">
     <a class="brand" href="./" aria-label="BiliNote AI 首页"><img src="./assets/bilinote.png" alt="" width="31" height="31"> BiliNote<span> AI</span></a>
-    <nav aria-label="页面导航"><a href="#workflow">使用方式</a><a class="nav-download" href="#download">Mac 下载</a></nav>
+    <nav aria-label="页面导航"><a href="#workflow">使用演示</a><a class="nav-download" href="#download">Mac 下载</a></nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title">把视频整理成<br><em>自己的学习笔记</em></h1>
       <div class="hero-copy">
-        <h1 id="hero-title">把视频整理成<br><em>自己的学习笔记</em></h1>
-        <p>导入视频或粘贴链接，优先读取字幕，必要时在 Mac 上用 Whisper 转写。再用自己的模型 API，把逐字稿整理成知识点和思维导图。</p>
-        <a class="button" href="#download">下载 Mac 版</a>
+        <p>导入视频或粘贴链接，在 Mac 上用 Whisper 转写。配置自己的模型 API 后，可以把逐字稿整理成知识点和思维导图。</p>
+        <div class="hero-actions">
+          <a class="button" href="#download">下载 Mac 版</a>
+          <a class="hero-tour-link" href="#workflow">观看使用演示</a>
+        </div>
         <p class="requirements">Apple 芯片 · macOS 15 或更新版本</p>
       </div>
-      <figure class="example" aria-labelledby="example-caption">
-        <figcaption id="example-caption"><span class="example-status"></span>学习笔记示例</figcaption>
-        <div class="example-body">
-          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="example-meta"><span>视频转写</span><span>04:18 / 12:40</span></div>
-          <h2>间隔重复如何帮助记忆</h2>
-          <dl>
-            <div><dt>01:24</dt><dd><strong>主动回忆</strong><p>先尝试回答，再回看原文核对。</p></dd></div>
-            <div><dt>04:18</dt><dd><strong>拉开复习间隔</strong><p>把复习分散到不同日期，给记忆留出提取的机会。</p></dd></div>
-          </dl>
-          <div class="example-tags"><span>时间戳</span><span>知识点</span><span>思维导图</span></div>
-        </div>
-      </figure>
     </section>
     <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">下载后怎么用</h2>
-      <ol class="steps">
-        <li><h3>解压并打开</h3><p>双击 BiliNote.app，默认浏览器会打开本机网页。</p></li>
-        <li><h3>选模型、配 Key</h3><p>在本机设置中选择 Whisper 模型。需要生成笔记时，再添加自己的模型服务 API Key。</p></li>
-        <li><h3>导入视频</h3><p>选择本地视频或粘贴在线视频链接，查看转录、知识点和思维导图。</p></li>
-      </ol>
+      <div class="tour-heading">
+        <h2 id="workflow-title">第一次使用 BiliNote</h2>
+        <p>点选编号或高亮区域，跟着真实 Mac 界面操作。视频和笔记为示例。</p>
+      </div>
+      <div class="tour" data-tour>
+        <div class="tour-stage">
+          <div class="tour-window-bar" aria-hidden="true">
+            <img src="./assets/bilinote.png" alt="" width="22" height="22">
+            <span>BiliNote AI</span><span class="tour-window-address">127.0.0.1:43128</span>
+          </div>
+          <div class="tour-view">
+            <div class="tour-scene">
+              <img class="tour-shot is-current" data-shot="home" src="./assets/guide-home.jpg" alt="" width="1120" height="675" draggable="false">
+              <img class="tour-shot" data-shot="settings" src="./assets/guide-settings.jpg" alt="" width="1120" height="675" draggable="false">
+              <img class="tour-shot" data-shot="model" src="./assets/guide-model.jpg" alt="" width="1120" height="675" draggable="false">
+              <img class="tour-shot" data-shot="result" src="./assets/guide-result.jpg" alt="" width="1120" height="675" draggable="false">
+              <button class="tour-spot" type="button" aria-label="模拟点击设置" hidden><span class="tour-marker" aria-hidden="true">01</span></button>
+            </div>
+          </div>
+          <div class="tour-caption" aria-live="polite" aria-atomic="true">
+            <span class="tour-caption-number" aria-hidden="true">01</span>
+            <div>
+              <h3>打开右上角的设置</h3>
+              <p class="tour-description">解压并双击 BiliNote.app 后，浏览器会打开本机网页。点右上角的齿轮，展开设置。</p>
+            </div>
+          </div>
+        </div>
+        <nav class="tour-panel" aria-label="演示步骤">
+          <div class="tour-panel-header" hidden>
+            <span>演示步骤</span>
+            <div class="tour-controls">
+              <div class="tour-tool">
+                <button type="button" data-action="play" data-icon="play" aria-label="播放演示"><span class="tour-icon" aria-hidden="true"></span></button>
+                <span class="tour-tooltip" aria-hidden="true">播放演示</span>
+              </div>
+              <div class="tour-tool">
+                <button type="button" data-action="restart" data-icon="restart" aria-label="回到第一步"><span class="tour-icon" aria-hidden="true"></span></button>
+                <span class="tour-tooltip" aria-hidden="true">回到第一步</span>
+              </div>
+            </div>
+          </div>
+          <ol class="tour-steps" hidden>
+            <li><a href="#tour-step-1" id="tour-step-1" aria-current="step"><span>01</span>打开设置</a></li>
+            <li><a href="#tour-step-2" id="tour-step-2"><span>02</span>选转写模型</a></li>
+            <li><a href="#tour-step-3" id="tour-step-3"><span>03</span>安装模型</a></li>
+            <li><a href="#tour-step-4" id="tour-step-4"><span>04</span>配置 API Key</a></li>
+            <li><a href="#tour-step-5" id="tour-step-5"><span>05</span>导入视频</a></li>
+            <li><a href="#tour-step-6" id="tour-step-6"><span>06</span>查看笔记</a></li>
+          </ol>
+          <noscript><p>在设置里选好 Whisper 模型，按需填入自己的 API Key，然后回到首页导入视频。</p></noscript>
+        </nav>
+      </div>
     </section>
     <section class="download wrap" id="download" aria-labelledby="download-title">
       <div>
@@ -50,7 +88,7 @@
         <p>Mac Apple 芯片版，适用于 macOS 15 或更新版本。首次使用 Whisper 时需联网下载模型。</p>
         <p class="edition">本机验证预览版。浏览器下载后，macOS 可能要求在「隐私与安全性」中手动批准打开。</p>
       </div>
-      <a class="button" href="./downloads/BiliNote-macOS-arm64.zip" download>下载 Mac ZIP</a>
+      <a class="button" href="https://github.com/PrideWood/bilinote-download/releases/download/v0.1.0-mac-preview/BiliNote-macOS-arm64.zip">下载 Mac ZIP</a>
     </section>
   </main>
   <footer class="wrap footer"><span>BiliNote AI</span><p>转写在本机进行。使用云端模型总结时，转录文本会发送给你配置的模型服务。</p></footer>
