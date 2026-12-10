@@ -5,7 +5,7 @@
 ## 使用 Mac 预览版
 
 1. 解压 `docs/downloads/BiliNote-macOS-arm64.zip`，双击 `BiliNote.app`。预览包支持 Apple 芯片和 macOS 15 或更新版本。当前采用临时签名，下载后若被系统拦截，可在「系统设置 → 隐私与安全性」中批准打开。
-2. 在本机网页右上角的设置里配置模型服务及自己的 API Key。只需要字幕或转写时，可跳过模型服务 Key。首次转写前，在「语音转文字模型」中下载一个 Whisper 模型。
+2. 在本机网页右上角的设置里配置模型服务及自己的 API Key。只需要字幕或转写时，可跳过模型服务 Key。首次转写前，在「语音转文字模型」中下载一个 Whisper 模型。若模型下载受网络影响，也可以将已有的 `ggml-*.bin` 模型放入 `~/Library/Application Support/BiliNote/models/`，再重新打开网页。
 3. 退出 Dock 中的 BiliNote 会关闭本机服务。本地文件与模型存放于 `~/Library/Application Support/BiliNote/`。设置页的 API Key 保存在当前浏览器的本机网页存储，云端总结会由本机后端把转录文本发送给所选模型服务。
 
 ## 构建下载包
